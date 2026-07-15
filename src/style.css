@@ -1,0 +1,37 @@
+/* สไตล์รวมของแอป — จงใจ "ดิบ" (สถานะ "ก่อน" ของ Lab คาบ 4)
+   ปัญหาที่ฝังไว้โดยตั้งใจ:
+   - ไม่ตั้งฟอนต์ไทย: บังคับ Roboto/Arial ก่อน ทำให้ไทยตกไป fallback ระบบ
+     บวก line-height แคบ => สระบน/ล่างชนกัน อ่านอึดอัด
+   - ไม่มีตัวแปรสี (design token) สีถูก hardcode กระจายตามไฟล์
+   - ไม่ reset ระยะห่างให้เป็นระบบ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* จงใจไม่ใส่ฟอนต์ไทย -> ไทยจะเพี้ยน/ระยะบรรทัดแคบ */
+  font-family: Roboto, Arial, sans-serif;
+  line-height: 1.05;
+  background: #fafafa;
+}
+
+/* ทับ line-height ของ Vuetify ให้แคบลงอีก เพื่อให้ไทยดูอึดอัดชัด ๆ */
+.v-application {
+  line-height: 1.05 !important;
+  font-family: Roboto, Arial, sans-serif !important;
+}
+
+/* ลิงก์สีมั่ว ๆ ไม่เข้าชุดกับอะไร */
+a {
+  color: #1a56db;
+}
+
+/* กล่องเนื้อหาหลัก: กว้างคงที่ ไม่ยืดตามจอ -> มือถือแตก */
+.page {
+  width: 1000px;
+  margin: 0 auto;
+}
